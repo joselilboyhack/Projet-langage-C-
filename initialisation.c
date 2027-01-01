@@ -37,9 +37,9 @@ int initialisation_plus_proche_voisin(const Instance *instance, int depart, int 
     /* ville[0..i-1] : deja visitees ; ville[i..n-1] : restantes */
     for (i = 1; i < instance->n; i++) {
         meilleur = i;
-        dmin = instance_dist(instance, ville[i - 1], ville[i]);
+        dmin = distance_instance(instance, ville[i - 1], ville[i]);
         for (j = i + 1; j < instance->n; j++) {
-            d = instance_dist(instance, ville[i - 1], ville[j]);
+            d = distance_instance(instance, ville[i - 1], ville[j]);
             if (d < dmin) {
                 dmin = d;
                 meilleur = j;

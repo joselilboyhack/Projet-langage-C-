@@ -43,7 +43,7 @@ int lire_instance(const char *nom, TypeDistance type, Instance *instance)
     if (instance->x == NULL || instance->y == NULL) {
         fprintf(stderr, "Erreur : memoire insuffisante\n");
         fclose(f);
-        instance_liberer(instance);
+        liberer_instance(instance);
         return -1;
     }
 
@@ -53,7 +53,7 @@ int lire_instance(const char *nom, TypeDistance type, Instance *instance)
             || num != i + 1) {
             fprintf(stderr, "Erreur : ville %d illisible dans %s\n", i + 1, nom);
             fclose(f);
-            instance_liberer(instance);
+            liberer_instance(instance);
             return -1;
         }
     }

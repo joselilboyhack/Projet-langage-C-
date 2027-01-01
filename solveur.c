@@ -1,11 +1,10 @@
 #include <stdio.h>
-#include <mouvement.h>
-#include <instance.h>
 #include <time.h>    // j'ai pu voir l'utilisation de time sur linux man et chatgpt 
+#include "solveur.h"
 
 
-int solveur_recherche_locale(tournee *t, const instance *inst,
-                             fct_mouvement mvt, stats_solveur *stats)
+int solveur_recherche_locale(Parcours *t, const Instance *inst,
+                             fct_mouvement mvt, stats_du_resol *stats)
 {
     long compteur = 0;  // compter le nombre de mouvement
     int r;
@@ -26,6 +25,7 @@ int solveur_recherche_locale(tournee *t, const instance *inst,
 
     stats->nb_mouvements = compteur; // on envoie au rapport voila la beauté de pointeur 
     stats->temps = (double)(fin - debut) / CLOCKS_PER_SEC; // pourquoi pas un entier?
+    stats->longueur = longueur_parcours(inst, t);
 
     if (r == -1)
         return -1;
