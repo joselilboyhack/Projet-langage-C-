@@ -1,0 +1,4 @@
+*.o
+libtsp.a
+tsp
+tsp_san

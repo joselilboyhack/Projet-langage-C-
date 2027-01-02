@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99 -g
-LIB_OBJ = distance.o instance.o tournee.o init.o mouvement.o solveur.o
+LIB_OBJ = instance.o parcours.o initialisation.o mouvement.o solveur.o
 LIB = libtsp.a
 EXEC = tsp
 
@@ -18,13 +18,12 @@ $(EXEC): main.o $(LIB)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # dependances vers les .h
-distance.o: distance.h
-instance.o: instance.h distance.h
-tournee.o: tournee.h instance.h distance.h
-init.o: init.h instance.h distance.h
-mouvement.o: mouvement.h tournee.h instance.h distance.h
-solveur.o: solveur.h mouvement.h tournee.h instance.h distance.h
-main.o: solveur.h mouvement.h tournee.h init.h instance.h distance.h
+instance.o: instance.h
+parcours.o: parcours.h instance.h
+initialisation.o: initialisation.h instance.h
+mouvement.o: mouvement.h parcours.h instance.h
+solveur.o: solveur.h mouvement.h parcours.h instance.h
+main.o: solveur.h mouvement.h parcours.h initialisation.h instance.h
 
 .PHONY: all clean
 clean:
